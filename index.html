@@ -203,7 +203,9 @@
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--text); }
 
-  .news-grid { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start; }
+  .news-grid { display: grid; grid-template-columns: 1fr 460px; gap: 3rem; align-items: start; }
+  .shorts-pair { display: flex; gap: 1rem; }
+  .shorts-pair .shorts-wrap { flex: 1; min-width: 0; }
   .news-list { list-style: none; display: flex; flex-direction: column; }
   .news-item { display: flex; gap: 1.5rem; padding: 1.1rem 0; border-top: 0.5px solid var(--border); }
   .news-item:last-child { border-bottom: 0.5px solid var(--border); }
@@ -216,7 +218,8 @@
 
   @media (max-width: 768px) {
     .news-grid { grid-template-columns: 1fr; }
-    .shorts-wrap { max-width: 300px; margin: 0 auto; }
+    .shorts-pair { flex-direction: column; align-items: center; gap: 1.5rem; }
+    .shorts-pair .shorts-wrap { flex: none; width: 100%; max-width: 300px; }
     .shorts-cap { text-align: center; }
     .visual-feature { grid-template-columns: 1fr; }
     .visual-feature img { height: 220px; }
@@ -393,15 +396,24 @@
   <h2>Recent news</h2>
   <div class="news-grid">
     <ul class="news-list">
+      <li class="news-item"><span class="news-date">2026.11</span><div><h3>Installed at Gangseo Startup Hub</h3><p>Installed at the Gangseo Startup Hub, our home in Magok. Ceiling lights project the center logo, event wayfinding, and restricted-area notices onto the floor. The installation video is shown alongside.</p></div></li>
       <li class="news-item"><span class="news-date">2026.10</span><div><h3>Exhibited at IFS Franchise Show, COEX</h3><p>Showed lighting signage at the IFS Franchise Show (Oct 22–24). A single ceiling light projected content onto the floor; the on-site reaction is in the video.</p></div></li>
       <li class="news-item"><span class="news-date">2026.06</span><div><h3>Patent registered</h3><p>Indoor wayfinding service system and method using AR lighting (KR 10-2986469).</p></div></li>
-      <li class="news-item"><span class="news-date">2026.01</span><div><h3>Headquarters relocated</h3><p>Moved to Magok, Gangseo-gu, Seoul, joining the Gangseo Startup Hub.</p></div></li>
+      <li class="news-item"><span class="news-date">2026.01</span><div><h3>Headquarters relocated</h3><p>Moved headquarters to Magok-dong, Gangseo-gu, Seoul.</p></div></li>
     </ul>
-    <div class="shorts-wrap">
-      <div class="shorts">
-        <iframe src="https://www.youtube.com/embed/4Q4epMrY8oU?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="PIXION at IFS 2026"></iframe>
+    <div class="shorts-pair">
+      <div class="shorts-wrap">
+        <div class="shorts">
+          <iframe src="https://www.youtube.com/embed/gKRLZ-Ww310?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="PIXION installed at Gangseo Startup Hub"></iframe>
+        </div>
+        <p class="shorts-cap">Installation video, Gangseo Startup Hub</p>
       </div>
-      <p class="shorts-cap">On-site video from IFS 2026</p>
+      <div class="shorts-wrap">
+        <div class="shorts">
+          <iframe src="https://www.youtube.com/embed/4Q4epMrY8oU?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="PIXION at IFS 2026"></iframe>
+        </div>
+        <p class="shorts-cap">On-site video from IFS 2026</p>
+      </div>
     </div>
   </div>
 </section>

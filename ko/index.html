@@ -203,7 +203,9 @@
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--text); }
 
-  .news-grid { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start; }
+  .news-grid { display: grid; grid-template-columns: 1fr 460px; gap: 3rem; align-items: start; }
+  .shorts-pair { display: flex; gap: 1rem; }
+  .shorts-pair .shorts-wrap { flex: 1; min-width: 0; }
   .news-list { list-style: none; display: flex; flex-direction: column; }
   .news-item { display: flex; gap: 1.5rem; padding: 1.1rem 0; border-top: 0.5px solid var(--border); }
   .news-item:last-child { border-bottom: 0.5px solid var(--border); }
@@ -216,7 +218,8 @@
 
   @media (max-width: 768px) {
     .news-grid { grid-template-columns: 1fr; }
-    .shorts-wrap { max-width: 300px; margin: 0 auto; }
+    .shorts-pair { flex-direction: column; align-items: center; gap: 1.5rem; }
+    .shorts-pair .shorts-wrap { flex: none; width: 100%; max-width: 300px; }
     .shorts-cap { text-align: center; }
     .visual-feature { grid-template-columns: 1fr; }
     .visual-feature img { height: 220px; }
@@ -393,15 +396,24 @@
   <h2>최근 소식</h2>
   <div class="news-grid">
     <ul class="news-list">
+      <li class="news-item"><span class="news-date">2026.11</span><div><h3>강서구 창업허브센터 설치</h3><p>본사가 입주한 강서구 창업허브센터에 설치했습니다. 천장 조명이 센터 로고, 행사 방향 안내, 출입 제한 안내를 바닥에 투사합니다. 설치 영상을 함께 공개합니다.</p></div></li>
       <li class="news-item"><span class="news-date">2026.10</span><div><h3>IFS 프랜차이즈 박람회 참가 (코엑스)</h3><p>IFS 프랜차이즈 박람회(10.22~24)에서 조명형 사이니지를 선보였습니다. 천장 조명 한 대가 바닥에 콘텐츠를 투사하는 현장 반응을 영상에 담았습니다.</p></div></li>
       <li class="news-item"><span class="news-date">2026.06</span><div><h3>특허 등록</h3><p>AR 조명을 활용한 실내 경로 안내 서비스 시스템 및 방법 (제10-2986469호)</p></div></li>
-      <li class="news-item"><span class="news-date">2026.01</span><div><h3>본사 이전</h3><p>서울 강서구 마곡으로 본사를 옮기고 강서구 창업허브센터에 입주했습니다.</p></div></li>
+      <li class="news-item"><span class="news-date">2026.01</span><div><h3>본사 이전</h3><p>서울 강서구 마곡동으로 본사를 이전했습니다.</p></div></li>
     </ul>
-    <div class="shorts-wrap">
-      <div class="shorts">
-        <iframe src="https://www.youtube.com/embed/4Q4epMrY8oU?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="IFS 2026 픽시온 부스 현장"></iframe>
+    <div class="shorts-pair">
+      <div class="shorts-wrap">
+        <div class="shorts">
+          <iframe src="https://www.youtube.com/embed/gKRLZ-Ww310?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="강서구 창업허브센터 설치 영상"></iframe>
+        </div>
+        <p class="shorts-cap">강서구 창업허브센터 설치 영상</p>
       </div>
-      <p class="shorts-cap">IFS 2026 현장 영상</p>
+      <div class="shorts-wrap">
+        <div class="shorts">
+          <iframe src="https://www.youtube.com/embed/4Q4epMrY8oU?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="IFS 2026 픽시온 부스 현장"></iframe>
+        </div>
+        <p class="shorts-cap">IFS 2026 현장 영상</p>
+      </div>
     </div>
   </div>
 </section>
