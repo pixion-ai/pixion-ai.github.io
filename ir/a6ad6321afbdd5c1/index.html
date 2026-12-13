@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 검색엔진에 노출하려면 아래 한 줄을 지우세요 -->
+<meta name="robots" content="noindex">
+<title>(주)픽시온 | AIoT 조명형 사이니지 솔루션</title>
+<meta name="description" content="걷는 길 위에는 이미 조명이 있고, 그 빛의 내용을 바꾸어 조명을 사이니지로 만듭니다. - (주)픽시온 회사 소개">
+<meta property="og:title" content="(주)픽시온 | AIoT 조명형 사이니지 솔루션">
+<meta property="og:description" content="걷는 길 위에는 이미 조명이 있고, 그 빛의 내용을 바꾸어 조명을 사이니지로 만듭니다.">
+<meta property="og:image" content="https://www.pixion.ai/ir/a6ad6321afbdd5c1/slides/cover.jpg">
+<style>
+  :root{--bg:#F4F2EE;--ink:#1A1A1A;--muted:#8A817A;--brand:#3A1F12;--accent:#E8501E;--line:#E2DDD5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{word-break:keep-all;background:var(--bg);color:var(--ink);font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+  .brand{font-weight:800;letter-spacing:.02em;font-size:17px;color:var(--brand)}
+  .brand small{font-weight:500;color:var(--muted);font-size:13px;margin-left:10px;letter-spacing:0}
+  .bar .sp{flex:1}
+  .btn{appearance:none;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:999px;padding:8px 16px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .btn:hover{background:#56301c}
+  .btn svg{width:14px;height:14px}
+  main{max-width:1280px;margin:0 auto;padding:28px 24px 80px}
+  .intro{margin:8px 0 28px}
+  .intro h1{font-size:clamp(20px,2.6vw,30px);line-height:1.35;font-weight:700}
+  .intro h1 em{font-style:normal;color:var(--accent)}
+  .intro p{margin-top:10px;color:var(--muted);font-size:14px}
+  .toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+  .toc a{font-size:12px;color:var(--brand);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px}
+  .toc a:hover{border-color:var(--brand)}
+  .item{margin:0 0 36px;scroll-margin-top:76px}
+  .cap{display:flex;gap:10px;align-items:baseline;margin:0 2px 10px;font-size:13px;color:var(--muted)}
+  .cap b{color:var(--ink);font-weight:600}
+  .cap .no{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+  .slide{container-type:inline-size;position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 28px rgba(58,31,18,.08)}
+  .slide img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .slide video{position:absolute;object-fit:cover;background:transparent}
+  .slide .cap2{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:0.35cqw;line-height:1;letter-spacing:-0.01em;pointer-events:none}
+  .slide a.hot{position:absolute;border-radius:4px;transition:box-shadow .15s}
+  .slide a.hot:hover{box-shadow:0 0 0 2px rgba(232,80,30,.65)}
+  .sec{margin:52px 0 20px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);letter-spacing:.04em}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center;padding:28px 24px 40px}
+  /* presentation mode */
+  #stage{position:fixed;inset:0;z-index:50;background:#111;display:none;align-items:center;justify-content:center;touch-action:pan-y}
+  #stage.on{display:flex}
+  #stage .frame{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9}
+  #stage .frame .slide{border-radius:0;box-shadow:none}
+  #stage .ctl{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:6px 8px;font-size:13px;opacity:0;transition:opacity .25s}
+  #stage:hover .ctl,#stage .ctl.show{opacity:1}
+  #stage .ctl button{background:none;border:0;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+  #stage .ctl button:hover{background:rgba(255,255,255,.15)}
+  #stage .ctl span{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+  #stage .nav{position:absolute;top:0;bottom:0;width:18%;cursor:pointer}
+  #stage .nav.l{left:0}#stage .nav.r{right:0}
+  @media (max-width:640px){.bar{padding:12px 16px}.brand small{display:none}main{padding:20px 12px 60px}.slide{border-radius:6px}.item{margin-bottom:26px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">PIXION<small>(주)픽시온 · AIoT 조명형 사이니지 솔루션</small></div>
+  <div class="sp"></div>
+  <button class="btn" id="play" type="button"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>발표 모드</button>
+</div></header>
+<main>
+  <section class="intro">
+    <h1>(주)픽시온 <em>회사 소개</em></h1>
+    <p>AIoT 조명형 사이니지 솔루션 · 2026년 12월 · 발표 모드에서는 ← → 키나 화면 좌우를 눌러 넘길 수 있습니다</p>
+  </section>
+  <nav class="toc" id="toc"></nav>
+  <div id="list"></div>
+</main>
+<footer>© (주)픽시온 · pixion.ai</footer>
+
+<div id="stage" aria-hidden="true">
+  <div class="frame" id="frame"></div>
+  <div class="nav l" id="navL"></div><div class="nav r" id="navR"></div>
+  <div class="ctl" id="ctl">
+    <button id="prev" type="button" aria-label="이전">‹</button>
+    <span id="count"></span>
+    <button id="next" type="button" aria-label="다음">›</button>
+    <button id="close" type="button" aria-label="닫기">✕</button>
+  </div>
+</div>
+
+<script>
+const SLIDES = [{"n": 1, "label": "", "title": "걷는 길 위에는 이미 조명이 있고, 그 빛의 내용을 바꾸어 조명을 사이니지로 만듭니다.", "ov": []}, {"n": 2, "label": "Why Pixion", "title": "적기에 새로운 시장을 여는 일, 이번이 세 번째", "ov": []}, {"n": 3, "label": "Demo", "title": "잘 보이고, 눈길을 끌고, 바로 바뀝니다", "ov": [{"t": "link", "b": [7.125, 84.0, 5.25, 9.333], "href": "https://youtube.com/shorts/gKRLZ-Ww310"}, {"t": "link", "b": [7.5, 84.667, 4.5, 8.0], "href": "https://youtube.com/shorts/gKRLZ-Ww310"}, {"t": "link", "b": [13.625, 84.667, 11.811, 4.0], "href": "https://youtube.com/shorts/gKRLZ-Ww310"}, {"t": "link", "b": [13.625, 88.889, 11.811, 3.556], "href": "https://youtube.com/shorts/gKRLZ-Ww310"}, {"t": "link", "b": [26.81, 84.0, 5.25, 9.333], "href": "https://youtube.com/shorts/Gg688_NPxQw"}, {"t": "link", "b": [27.185, 84.667, 4.5, 8.0], "href": "https://youtube.com/shorts/Gg688_NPxQw"}, {"t": "link", "b": [33.31, 84.667, 11.811, 4.0], "href": "https://youtube.com/shorts/Gg688_NPxQw"}, {"t": "link", "b": [33.31, 88.889, 11.811, 3.556], "href": "https://youtube.com/shorts/Gg688_NPxQw"}, {"t": "link", "b": [46.495, 84.0, 5.25, 9.333], "href": "https://youtube.com/shorts/0a5RXHrRLQs"}, {"t": "link", "b": [46.87, 84.667, 4.5, 8.0], "href": "https://youtube.com/shorts/0a5RXHrRLQs"}, {"t": "link", "b": [52.995, 84.667, 11.811, 4.0], "href": "https://youtube.com/shorts/0a5RXHrRLQs"}, {"t": "link", "b": [52.995, 88.889, 11.811, 3.556], "href": "https://youtube.com/shorts/0a5RXHrRLQs"}, {"t": "video", "b": [66.531, 4.889, 28.125, 88.889], "src": "media/media1.mp4", "poster": ""}]}, {"n": 4, "label": "Why Now", "title": "조명 크기로 실내 상용 밝기 도달", "ov": []}, {"n": 5, "label": "Track Record · 이전 창업 ㈜이노아이오", "title": "새 기술의 시장 적기를 두 번 선점", "ov": []}, {"n": 6, "label": "Track Record · 이전 창업 ㈜이노아이오", "title": "3개 대륙 대형 유통 직접 진출", "ov": [{"t": "link", "b": [6.25, 32.889, 27.25, 48.889], "href": "https://www.tuvie.com/rollei-innocube-pico-projector-is-a-perfect-companion-for-your-smartphone/"}, {"t": "link", "b": [29.375, 78.444, 3.625, 2.444], "href": "https://www.tuvie.com/rollei-innocube-pico-projector-is-a-perfect-companion-for-your-smartphone/"}, {"t": "link", "b": [36.375, 32.889, 27.25, 48.889], "href": "https://blog.bestbuy.ca/tv-audio-home-theatre/insignia-pocket-projector-review"}, {"t": "link", "b": [59.5, 78.444, 3.625, 2.444], "href": "https://blog.bestbuy.ca/tv-audio-home-theatre/insignia-pocket-projector-review"}, {"t": "link", "b": [66.5, 32.889, 27.25, 48.889], "href": "https://www.yamada-denkiweb.com/media/21230/?srsltid=AYCX9vIC0x23s8fb0TK-kRUBxiDTdkCajmKI6QeoHkuPo5xPvW8nN5qO"}, {"t": "link", "b": [89.625, 78.444, 3.625, 2.444], "href": "https://www.yamada-denkiweb.com/media/21230/?srsltid=AYCX9vIC0x23s8fb0TK-kRUBxiDTdkCajmKI6QeoHkuPo5xPvW8nN5qO"}]}, {"n": 7, "label": "Opportunity", "title": "고보 조명으로 검증된 수요, 디지털 조명 사이니지는 공백", "ov": []}, {"n": 8, "label": "Solution", "title": "작고, 밝고, 원격으로 바뀌는 조명형 사이니지", "ov": []}, {"n": 9, "label": "Use Case", "title": "이미 비용이 나가던 자리를 대신하는 조명", "ov": [{"t": "video", "b": [80.673, 22.222, 12.827, 25.778], "src": "media/media2.mp4", "poster": "", "r": [6.8, 6.02]}, {"t": "video", "b": [19.673, 22.222, 12.827, 25.778], "src": "media/media3.mp4", "poster": "", "r": [6.8, 6.02]}, {"t": "video", "b": [50.173, 22.222, 12.827, 25.778], "src": "media/media4.mp4", "poster": "", "r": [6.8, 6.02]}, {"t": "cap", "b": [81.28, 43.976, 11.614, 2.975], "text": "픽시온 · 조명 하나로 시즌 연출", "bg": "2C1502", "a": 0.6, "sz": 700, "bold": true, "color": "FFFFFF"}, {"t": "cap", "b": [20.091, 43.976, 11.614, 2.975], "text": "픽시온 · 앱에서 바로 교체", "bg": "2C1502", "a": 0.6, "sz": 700, "bold": true, "color": "FFFFFF"}, {"t": "cap", "b": [50.591, 23.272, 11.614, 2.975], "text": "픽시온 · 모션 그래픽 홍보", "bg": "2C1502", "a": 0.6, "sz": 700, "bold": true, "color": "FFFFFF"}]}, {"n": 10, "label": "Product Lineup", "title": "기본형 Spot에서 AI 추종형 Trace, 초소형 Dot으로 확장", "ov": []}, {"n": 11, "label": "Competitive", "title": "프로젝터의 소형화가 아닌 조명의 사이니지화", "ov": []}, {"n": 12, "label": "Market", "title": "국내 설치 가능 12.1만 대, 약 2,400억 원 규모", "ov": []}, {"n": 13, "label": "Traction", "title": "10월 제품 완성 후 12개사와 2027년 도입 협의 진행", "ov": []}, {"n": 14, "label": "Business Model", "title": "기기 판매와 구독의 반복 매출 구조", "ov": []}, {"n": 15, "label": "Team", "title": "17년 업력의 창업자와 10년 이상 함께한 파트너", "ov": []}, {"n": 16, "label": "Investment", "title": "Pre-Seed 3억 원 조달, Spot · Spot 65 양산 및 첫해 300대 판매", "ov": []}, {"n": 17, "label": "Vision & Exit", "title": "건물 설계 단계에 반영되는 조명, 회수 경로는 M&A · 상장", "ov": []}, {"n": 18, "label": "Roadmap", "title": "2027년 출시부터 Exit까지 단계별 계획", "ov": []}, {"n": 19, "label": "Appendix", "title": "질의응답용 참고 자료 — 본문 발표에는 미포함", "ov": []}, {"n": 20, "label": "Appendix", "title": "A-1 · 시장 규모 산출 근거", "ov": []}, {"n": 21, "label": "Appendix", "title": "A-2 · 실내 조도 기준 (KS A 3011)", "ov": []}, {"n": 22, "label": "Appendix", "title": "A-3 · 매출 추정 근거", "ov": []}, {"n": 23, "label": "Appendix", "title": "A-4 · 해외 시장과 진출 경로", "ov": []}];
+const list = document.getElementById('list'), toc = document.getElementById('toc');
+let lastToc = '';
+
+function makeSlide(s, eager, sizes){
+  const d = document.createElement('div'); d.className = 'slide';
+  const img = document.createElement('img'); img.className = 'bg';
+  const n = String(s.n).padStart(2,'0');
+  img.src = `slides/slide-${n}.webp`;
+  img.srcset = `slides/slide-${n}-s.webp 1920w, slides/slide-${n}.webp 3840w`;
+  img.sizes = sizes || '(max-width:1328px) 100vw, 1280px';
+  img.alt = (s.label ? s.label + ' - ' : '') + s.title;
+  img.decoding = 'async'; if(!eager) img.loading = 'lazy';
+  d.appendChild(img);
+  for(const o of s.ov){
+    const [x,y,w,h] = o.b;
+    if(o.t === 'video'){
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+      v.setAttribute('muted',''); v.setAttribute('playsinline','');
+      v.src = o.src;
+      Object.assign(v.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+      if(o.r) v.style.borderRadius = `0 ${o.r[0]}% ${o.r[0]}% 0 / 0 ${o.r[1]}% ${o.r[1]}% 0`;
+      d.appendChild(v);
+    } else if(o.t === 'cap'){
+      const c = document.createElement('div'); c.className = 'cap2'; c.textContent = o.text;
+      const r = parseInt(o.bg.slice(0,2),16), g = parseInt(o.bg.slice(2,4),16), b = parseInt(o.bg.slice(4,6),16);
+      Object.assign(c.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%',background:`rgba(${r},${g},${b},${o.a})`,color:'#'+o.color,
+        fontSize:`calc(${o.sz/100/800*100}cqw)`,fontWeight:o.bold?'700':'500'});
+      d.appendChild(c);
+    } else {
+      const a = document.createElement('a'); a.className = 'hot';
+      a.href = o.href; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label','링크 열기');
+      Object.assign(a.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+      d.appendChild(a);
+    }
+  }
+  return d;
+}
+
+const io = new IntersectionObserver(es => {
+  for(const e of es){
+    for(const v of e.target.querySelectorAll('video')){
+      if(e.isIntersecting && e.intersectionRatio > .35) v.play().catch(()=>{}); else v.pause();
+    }
+  }
+},{threshold:[0,.35,.6]});
+
+SLIDES.forEach((s,i) => {
+  if(s.n === 19){ const h = document.createElement('div'); h.className='sec'; h.textContent='APPENDIX · 참고 자료'; list.appendChild(h); }
+  const it = document.createElement('section'); it.className='item'; it.id = 's'+s.n;
+  const cap = document.createElement('div'); cap.className='cap';
+  const no = s.n >= 20 ? ['A-1','A-2','A-3','A-4'][s.n-20] : String(s.n);
+  cap.innerHTML = `<span class="no">${no}</span><b></b>`;
+  cap.querySelector('b').textContent = s.n === 1 ? '표지' : (s.n === 19 ? 'Appendix' : s.title);
+  it.appendChild(cap);
+  const sl = makeSlide(s, i < 2);
+  it.appendChild(sl); list.appendChild(it); io.observe(sl);
+  if(s.n !== 1 && s.n !== 19){
+    const t = s.n >= 20 ? no : (s.label || s.title).split(' · ')[0];
+    if(t !== lastToc){ const a = document.createElement('a'); a.href = '#s'+s.n; a.textContent = t; toc.appendChild(a); lastToc = t; }
+  }
+});
+
+// presentation mode
+const stage = document.getElementById('stage'), frame = document.getElementById('frame'), count = document.getElementById('count'), ctl = document.getElementById('ctl');
+let cur = 0;
+function show(i){
+  cur = Math.max(0, Math.min(SLIDES.length-1, i));
+  frame.innerHTML = '';
+  const s = makeSlide(SLIDES[cur], true, 'min(100vw, calc(100vh * 16 / 9))'); const bi = s.querySelector('img.bg'); bi.removeAttribute('srcset'); bi.removeAttribute('sizes'); frame.appendChild(s);
+  s.querySelectorAll('video').forEach(v => v.play().catch(()=>{}));
+  const n = SLIDES[cur].n; count.textContent = `${n >= 20 ? ['A-1','A-2','A-3','A-4'][n-20] : n} / ${SLIDES.length}`;
+  const nx = SLIDES[cur+1]; if(nx){ const p = new Image(); p.src = `slides/slide-${String(nx.n).padStart(2,'0')}.webp`; }
+}
+function openStage(i){
+  stage.classList.add('on'); stage.setAttribute('aria-hidden','false');
+  document.querySelectorAll('#list video').forEach(v => v.pause());
+  show(i);
+  if(stage.requestFullscreen) stage.requestFullscreen().catch(()=>{});
+  ctl.classList.add('show'); setTimeout(()=>ctl.classList.remove('show'),2000);
+}
+function closeStage(){
+  stage.classList.remove('on'); stage.setAttribute('aria-hidden','true'); frame.innerHTML='';
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  const t = document.getElementById('s'+SLIDES[cur].n); if(t) t.scrollIntoView({behavior:'instant',block:'start'});
+}
+function visibleIndex(){
+  let best = 0, bd = 1e9;
+  document.querySelectorAll('#list .item').forEach((el,i) => { const d = Math.abs(el.getBoundingClientRect().top - 80); if(d < bd){ bd = d; best = i; } });
+  return best;
+}
+document.getElementById('play').onclick = () => openStage(window.scrollY < 200 ? 0 : visibleIndex());
+document.getElementById('prev').onclick = () => show(cur-1);
+document.getElementById('next').onclick = () => show(cur+1);
+document.getElementById('navL').onclick = () => show(cur-1);
+document.getElementById('navR').onclick = () => show(cur+1);
+document.getElementById('close').onclick = closeStage;
+document.addEventListener('fullscreenchange', () => { if(!document.fullscreenElement && stage.classList.contains('on')) closeStage(); });
+document.addEventListener('keydown', e => {
+  if(!stage.classList.contains('on')) return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){ e.preventDefault(); show(cur+1); }
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); show(cur-1); }
+  else if(e.key === 'Home') show(0); else if(e.key === 'End') show(SLIDES.length-1);
+  else if(e.key === 'Escape') closeStage();
+});
+let tx = null;
+stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+stage.addEventListener('touchend', e => { if(tx === null) return; const dx = e.changedTouches[0].clientX - tx; if(Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+</script>
+</body>
+</html>
