@@ -23,6 +23,8 @@
   .btn{appearance:none;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:999px;padding:8px 16px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
   .btn:hover{background:#56301c}
   .btn svg{width:14px;height:14px}
+  .btn.ghost{background:#fff;color:var(--brand);text-decoration:none;margin-right:10px}
+  .btn.ghost:hover{background:#f4ece6}
   main{max-width:1280px;margin:0 auto;padding:28px 24px 80px}
   .intro{margin:8px 0 28px}
   .intro h1{font-size:clamp(20px,2.6vw,30px);line-height:1.35;font-weight:700}
@@ -55,13 +57,14 @@
   #stage .ctl span{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
   #stage .nav{position:absolute;top:0;bottom:0;width:18%;cursor:pointer}
   #stage .nav.l{left:0}#stage .nav.r{right:0}
-  @media (max-width:640px){.bar{padding:12px 16px}.brand small{display:none}main{padding:20px 12px 60px}.slide{border-radius:6px}.item{margin-bottom:26px}}
+  @media (max-width:640px){.btn.ghost{margin-right:6px}.bar{padding:12px 16px}.brand small{display:none}main{padding:20px 12px 60px}.slide{border-radius:6px}.item{margin-bottom:26px}}
 </style>
 </head>
 <body>
 <header><div class="bar">
   <div class="brand">PIXION<small>(주)픽시온 · AIoT 조명형 사이니지 솔루션</small></div>
   <div class="sp"></div>
+  <a class="btn ghost" href="pixion-ir.pdf" download="픽시온_IR_1213.pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>PDF 다운로드</a>
   <button class="btn" id="play" type="button"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>발표 모드</button>
 </div></header>
 <main>
