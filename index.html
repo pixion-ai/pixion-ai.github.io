@@ -203,23 +203,22 @@
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--text); }
 
-  .news-grid { display: grid; grid-template-columns: 1fr 460px; gap: 3rem; align-items: start; }
-  .shorts-pair { display: flex; gap: 1rem; }
-  .shorts-pair .shorts-wrap { flex: 1; min-width: 0; }
   .news-list { list-style: none; display: flex; flex-direction: column; }
-  .news-item { display: flex; gap: 1.5rem; padding: 1.1rem 0; border-top: 0.5px solid var(--border); }
+  .news-item { display: grid; grid-template-columns: 64px 1fr 400px; column-gap: 1.5rem; align-items: start; padding: 1.1rem 0; border-top: 0.5px solid var(--border); }
   .news-item:last-child { border-bottom: 0.5px solid var(--border); }
   .news-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent2); letter-spacing: 0.08em; min-width: 64px; padding-top: 4px; white-space: nowrap; }
   .news-item h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.25rem; letter-spacing: -0.01em; }
   .news-item p { font-size: 14px; color: var(--muted); line-height: 1.6; }
   .shorts { position: relative; width: 100%; padding-top: 177.78%; border-radius: 12px; overflow: hidden; border: 0.5px solid var(--border); background: var(--bg2); }
   .shorts iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .news-videos { display: flex; gap: 1rem; margin-top: 0.4rem; }
+  .news-videos .shorts-wrap { width: 190px; }
   .shorts-cap { font-size: 12px; color: var(--muted); margin-top: 0.6rem; }
 
   @media (max-width: 768px) {
-    .news-grid { grid-template-columns: 1fr; }
-    .shorts-pair { flex-direction: column; align-items: center; gap: 1.5rem; }
-    .shorts-pair .shorts-wrap { flex: none; width: 100%; max-width: 300px; }
+    .news-item { grid-template-columns: 64px 1fr; }
+    .news-videos { grid-column: 1 / -1; flex-direction: column; align-items: center; gap: 1.5rem; margin-top: 1.2rem; }
+    .news-videos .shorts-wrap { width: 100%; max-width: 300px; }
     .shorts-cap { text-align: center; }
     .visual-feature { grid-template-columns: 1fr; }
     .visual-feature img { height: 220px; }
@@ -394,28 +393,12 @@
 <section id="news">
   <p class="section-label">News</p>
   <h2>Recent news</h2>
-  <div class="news-grid">
-    <ul class="news-list">
-      <li class="news-item"><span class="news-date">2026.11</span><div><h3>Installed at Gangseo Startup Hub</h3><p>Installed at the Gangseo Startup Hub, our home in Magok. Ceiling lights project the center logo, event wayfinding, and restricted-area notices onto the floor. The installation video is shown alongside.</p></div></li>
-      <li class="news-item"><span class="news-date">2026.10</span><div><h3>Exhibited at IFS Franchise Show, COEX</h3><p>Showed lighting signage at the IFS Franchise Show (Oct 22–24). A single ceiling light projected content onto the floor; the on-site reaction is in the video.</p></div></li>
+  <ul class="news-list">
+      <li class="news-item"><span class="news-date">2026.11</span><div><h3>First unit installed at Gangseo Startup Hub</h3><p>Our first lighting signage unit is now installed at the Gangseo Startup Hub. Ceiling lights project the center logo, event wayfinding, and restricted-area notices onto the floor.</p></div><div class="news-videos"><div class="shorts-wrap"><div class="shorts"><iframe src="https://www.youtube.com/embed/gKRLZ-Ww310?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="Installation video, Gangseo Startup Hub"></iframe></div><p class="shorts-cap">Installation video</p></div><div class="shorts-wrap"><div class="shorts"><iframe src="https://www.youtube.com/embed/0a5RXHrRLQs?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="Ambience video"></iframe></div><p class="shorts-cap">Ambience video</p></div></div></li>
+      <li class="news-item"><span class="news-date">2026.10</span><div><h3>Exhibited at IFS Franchise Show, COEX</h3><p>Showed lighting signage at the IFS Franchise Show (Oct 22–24). A single ceiling light projected content onto the floor; the on-site reaction is in the video.</p></div><div class="news-videos"><div class="shorts-wrap"><div class="shorts"><iframe src="https://www.youtube.com/embed/Gg688_NPxQw?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="IFS Franchise Show on-site video"></iframe></div><p class="shorts-cap">IFS Franchise Show on-site video</p></div></div></li>
       <li class="news-item"><span class="news-date">2026.06</span><div><h3>Patent registered</h3><p>Indoor wayfinding service system and method using AR lighting (KR 10-2986469).</p></div></li>
       <li class="news-item"><span class="news-date">2026.01</span><div><h3>Headquarters relocated</h3><p>Moved headquarters to Magok-dong, Gangseo-gu, Seoul.</p></div></li>
-    </ul>
-    <div class="shorts-pair">
-      <div class="shorts-wrap">
-        <div class="shorts">
-          <iframe src="https://www.youtube.com/embed/gKRLZ-Ww310?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="PIXION installed at Gangseo Startup Hub"></iframe>
-        </div>
-        <p class="shorts-cap">Installation video, Gangseo Startup Hub</p>
-      </div>
-      <div class="shorts-wrap">
-        <div class="shorts">
-          <iframe src="https://www.youtube.com/embed/4Q4epMrY8oU?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture" allowfullscreen title="PIXION at IFS 2026"></iframe>
-        </div>
-        <p class="shorts-cap">On-site video from IFS 2026</p>
-      </div>
-    </div>
-  </div>
+  </ul>
 </section>
 
 <div class="divider"></div>
